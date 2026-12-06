@@ -42,11 +42,11 @@ em{font-style:italic}
 .toggle button{position:relative;z-index:1;background:none;border:0;padding:9px 20px;border-radius:999px;font-size:14px;font-weight:650;color:var(--secondary);transition:color .25s}
 .toggle button[aria-pressed=true]{color:#fff}
 .shot{position:relative;margin-top:40px;background:#fffdf9;border:1px solid #efe5d6;border-radius:20px;padding:12px;box-shadow:0 18px 40px #4a2a1a22}
-.shot-frame{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:var(--soft)}
+.shot-frame{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--soft)}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity .45s ease}
 .visual[data-state=before] .slide-before,.visual[data-state=after] .slide-after{opacity:1}
 .slide .ph{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;font-size:13px;color:var(--muted);background:repeating-linear-gradient(45deg,#f4eee3,#f4eee3 12px,#efe6d6 12px,#efe6d6 24px)}
-.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 
 /* Ways */
 .section-head p{font-size:16px;line-height:1.7;color:var(--secondary);max-width:60ch;margin-top:10px}.section-head h2{font-size:clamp(34px,4vw,50px)}
@@ -72,14 +72,15 @@ em{font-style:italic}
 .play:after{content:'';position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--accent);animation:playring 2.8s ease-out infinite}
 @keyframes playring{0%{transform:scale(1);opacity:.7}100%{transform:scale(2);opacity:0}}
 .more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:40px}
-.thumb{display:flex;flex-direction:column;aspect-ratio:1.4/1;padding:26px 30px 28px;background:#ebd6cb;border:1px solid #e3c4b6;border-radius:32px}
+.thumb{display:flex;flex-direction:column;aspect-ratio:1.4/1;padding:34px 36px 36px;background:#ebd6cb;border:1px solid #e3c4b6;border-radius:32px}
 .thumb .row{color:var(--muted);font-size:12px;letter-spacing:.12em;font-weight:500}
 .media{position:relative;flex:1;min-height:0;margin-top:16px}
 .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .media .ph{position:absolute;inset:0;display:grid;place-items:center;padding:12px;text-align:center;font-size:13px;color:var(--secondary);border:1.5px dashed #cfae9f;border-radius:14px;background:#ffffff40}
 .more h3{font-size:clamp(24px,2.6vw,32px);margin:22px 0 8px}
 .more figure p{font-size:15.5px;line-height:1.65;color:var(--secondary);max-width:46ch}
-.exp{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-top:34px;font-size:13px}.exp span{letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.exp b{font-weight:650;font-size:15px;color:var(--secondary);display:inline-flex;align-items:center;gap:14px}.exp b:before{content:"";width:3px;height:3px;border-radius:50%;background:#cbbfae}
+.exp{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-top:34px;font-size:13px}.exp .lab{letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.exp .names{display:inline-flex;align-items:center;gap:14px;white-space:nowrap}.exp b{font-weight:650;font-size:15px;color:var(--secondary);display:inline-flex;align-items:center;gap:14px}.exp b:before{content:"";width:3px;height:3px;border-radius:50%;background:#cbbfae}
+@media(max-width:520px){.exp .lab{flex-basis:100%}.exp b:first-child:before{display:none}}
 
 /* About */
 .about{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:48px}
@@ -141,26 +142,26 @@ dialog.video-modal[open]{animation:vin .35s cubic-bezier(.2,.7,.2,1)}
 
 /* Responsive */
 @media(max-width:960px){.hero{gap:32px}}
-@media(max-width:1000px){.hero{grid-template-columns:1fr;gap:32px;padding:40px 0 50px}.visual{margin:0}}
+@media(max-width:1000px){.hero{grid-template-columns:1fr;gap:48px;padding:40px 0 50px}.visual{margin:0}}
 @media(max-width:860px){.hero,.case,.about,.faq,.work-row,.closing{grid-template-columns:1fr;gap:28px}.hero{padding:40px 0 50px}.visual{margin:0;max-width:600px}.case{padding:36px 28px;border-radius:30px}.cta-art{justify-self:start}.more{gap:24px}}
 @media(max-width:700px){.container{width:calc(100% - 36px)}.site-header .container{min-height:60px}.brand-desc{display:none}.site-nav{gap:14px}.site-footer{flex-wrap:wrap}h1{font-size:clamp(43px,10.5vw,60px)}}
-@media(max-width:660px){.section{padding:40px 0}details.q p{padding-right:0}.site-footer .brand-desc{display:inline}.closing{padding:60px 0 70px}.footer-meta{gap:20px}.more{grid-template-columns:1fr}.more .thumb{aspect-ratio:1.15/1}}
-@media(max-width:640px){.vis-top{flex-direction:column;align-items:center;gap:10px}.callout{position:static;order:-1;align-self:flex-start}.callout .arr{display:none}.shot{margin-top:18px}}
+@media(max-width:660px){.section{padding:40px 0}details.q p{padding-right:0}.site-footer .brand-desc{display:inline}.closing{padding:60px 0 70px}.footer-meta{gap:20px}.more{grid-template-columns:1fr}.more .thumb{aspect-ratio:auto;padding:32px 28px 34px;border-radius:30px}.media{flex:none;aspect-ratio:1.35/1}}
+@media(max-width:640px){.hero{gap:64px}.vis-top{flex-direction:column;align-items:stretch;gap:14px;min-height:0}.toggle{order:1;align-self:center}.callout{order:2;position:relative;left:auto;bottom:auto;align-self:flex-start;margin-left:4px}.callout .arr{display:block;position:static;grid-area:2/1;margin:6px 0 0 18px;width:46px}.shot{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}html.js .vec *,html.js .rise{transform:none!important;opacity:1!important;animation:none!important}html.js .vec .ring,.btn.attn:after{display:none}*,*:before,*:after{animation:none!important;transition:none!important}.callout .note{transform:none!important}}
 </style></head><body><a class="visually-hidden focusable-skip" href="#work">Skip to ways to work together</a>
 <header class="site-header"><div class="container"><a class="brand" href="#"><span class="brand-name">MULLEN</span><span class="brand-desc">Product &amp; Narrative Strategy</span></a><nav aria-label="Primary" class="site-nav"><a href="#work">Ways to work</a><a href="#faq">FAQ</a><a href="#about">About</a></nav></div></header>
 <main>
 
-<div class="container"><section class="hero"><div><p class="kicker rise" style="--i:0">Product and narrative strategy for</p><h1 class="rise" style="--i:1"><span class="l">High-trust,</span> <span class="l">complex startups</span></h1><p class="lead rise" style="--i:2">Turn high-friction onboarding, verification, and regulated workflows into a seamless product and a high-conviction story for investors and enterprise buyers.</p><a class="btn attn rise" style="--i:3" data-book href="https://cal.com/mullen-intro/20min" target="_blank" rel="noopener noreferrer">Book a 20-minute chat ↗</a><p class="exp rise" style="--i:4"><span>Experience from</span><b>Google</b><b>JPMorgan Chase</b></p></div>
+<div class="container"><section class="hero"><div><p class="kicker rise" style="--i:0">Product and narrative strategy for</p><h1 class="rise" style="--i:1"><span class="l">High-trust,</span> <span class="l">complex startups</span></h1><p class="lead rise" style="--i:2">Turn high-friction onboarding, verification, and regulated workflows into a seamless product and a high-conviction story for investors and enterprise buyers.</p><a class="btn attn rise" style="--i:3" data-book href="https://cal.com/mullen-intro/20min" target="_blank" rel="noopener noreferrer">Book a 20-minute chat ↗</a><p class="exp rise" style="--i:4"><span class="lab">Experience from</span><span class="names"><b>Google</b><b>JPMorgan Chase</b></span></p></div>
 <div class="visual rise" style="--i:4" id="ba" data-state="before">
 <div class="vis-top">
 <div class="callout" aria-live="polite"><span class="note note-before">Fragmented early mocks ·<br>Heavy tech framing</span><span class="note note-after">0 → 1 product<br>&amp; clear pitch</span><svg class="arr" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><path d="M3 2C0 18 10 30 46 29"/><path d="M38 22l9 7-8 8"/></svg></div>
 <div class="toggle" role="group" aria-label="Compare before and after"><button type="button" data-set="before" aria-pressed="true">Before</button><button type="button" data-set="after" aria-pressed="false">After</button></div>
 </div>
 <figure class="shot"><div class="shot-frame">
-<!-- SWAP: replace the two image paths below with your Before / After images (16:10 recommended, 1600×1000) -->
-<div class="slide slide-before"><div class="ph">Before image placeholder<br>img/hero-before.png · 1600×1000</div><img src="img/hero-before.png" alt="Before: fragmented early mocks with heavy technical framing" onerror="this.remove()" onload="this.previousElementSibling.remove()"/></div>
-<div class="slide slide-after"><div class="ph">After image placeholder<br>img/hero-after.png · 1600×1000</div><img src="img/hero-after.png" alt="After: a focused product flow with a clear pitch" onerror="this.remove()" onload="this.previousElementSibling.remove()"/></div>
+<!-- SWAP: replace the two image paths below with your Before / After images (16:9 recommended, 1920×1080) -->
+<div class="slide slide-before"><div class="ph">Before image placeholder<br>img/hero-before.png · 1920×1080 (16:9)</div><img src="img/hero-before.png" alt="Before: fragmented early mocks with heavy technical framing" onerror="this.remove()" onload="this.previousElementSibling.remove()"/></div>
+<div class="slide slide-after"><div class="ph">After image placeholder<br>img/hero-after.png · 1920×1080 (16:9)</div><img src="img/hero-after.png" alt="After: Firebase PNV verifies the SIM instead of sending a code" onerror="this.remove()" onload="this.previousElementSibling.remove()"/></div>
 </div></figure>
 </div></section></div>
 
