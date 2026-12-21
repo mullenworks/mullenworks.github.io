@@ -164,12 +164,14 @@ em { font-style: italic; }
 .btn.dark:hover { background: var(--quince); border-color: var(--quince); }
 .btn:active { transform: translateY(0) scale(0.98); }
 
-.arrow { display: inline-block; transition: transform 0.2s ease; }
+.arrow { display: inline-block; width: 13px; height: 13px; flex: none; transition: transform 0.2s ease; }
 .btn:hover .arrow, .text-link:hover .arrow { transform: translate(3px, -3px); }
 .btn:hover .arrow[data-d="r"], .text-link:hover .arrow[data-d="r"] { transform: translateX(4px); }
 
 .text-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 14px;
   font-weight: 700;
   color: var(--quince);
@@ -247,7 +249,7 @@ em { font-style: italic; }
   transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.4s;
 }
 .callout .arr { position: absolute; left: 16px; top: 100%; width: 50px; height: auto; margin-top: 4px; color: var(--quince); overflow: visible; }
-.callout .arr path { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.callout .arr path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .visual[data-state=before] .note-before,
 .visual[data-state=after] .note-after {
   opacity: 1;
@@ -311,7 +313,7 @@ em { font-style: italic; }
 }
 .slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; padding: 8px; }
 
-/* Arch Divider Band: top stays transparent/white, arch interiors & lower half blend into stone */
+/* Arch Divider Band: transparent above, stone fill inside/under the arches */
 .arch-divider {
   width: 100%;
   height: 112px;
@@ -650,7 +652,7 @@ dialog.video-modal[open] { animation: vin 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); 
           <p class="kicker rise" style="--i:0">Product and narrative strategy for</p>
           <h1 class="rise" style="--i:1"><span class="l">High-trust,</span> <span class="l">complex startups</span></h1>
           <p class="lead rise" style="--i:2">Turn high-friction onboarding, verification, and regulated workflows into a seamless product and a high-conviction story for investors and enterprise buyers.</p>
-          <a class="btn rise" style="--i:3" data-book href="https://cal.com/mullen-intro/20min" target="_blank" rel="noopener noreferrer">Book a 20-minute chat ↗</a>
+          <a class="btn rise" style="--i:3" data-book href="https://cal.com/mullen-intro/20min" target="_blank" rel="noopener noreferrer">Book a 20-minute chat <svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 10.5L10.5 3.5M4.8 3.5H10.5V9.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <p class="exp rise" style="--i:4"><span class="lab">Experience from</span><span class="names"><b>Google</b><b>JPMorgan Chase</b></span></p>
         </div>
 
@@ -722,13 +724,13 @@ dialog.video-modal[open] { animation: vin 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); 
                 <rect x="48" y="80" width="48" height="5" rx="2.5" fill="#B59F97"/>
                 <rect x="48" y="95" width="34" height="4" rx="2" fill="#E3D4CE"/>
                 <rect x="48" y="108" width="42" height="4" rx="2" fill="#E3D4CE"/>
-                <path d="M122 113H138M133 107L139 113L133 119" stroke="#66392B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M122 113H138M133 107L139 113L133 119" stroke="#66392B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
                 <rect x="150" y="46" width="100" height="134" rx="12" fill="#FFFFFF" stroke="#66392B" stroke-width="1.4"/>
                 <rect x="166" y="72" width="68" height="6" rx="3" fill="#66392B"/>
                 <rect x="166" y="89" width="52" height="4" rx="2" fill="#B59F97"/>
                 <rect x="166" y="102" width="60" height="4" rx="2" fill="#E3D4CE"/>
                 <rect x="166" y="120" width="36" height="22" rx="6" fill="#F6EFEA" stroke="#DFCEC6"/>
-                <path d="M262 113H278M273 107L279 113L273 119" stroke="#66392B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M262 113H278M273 107L279 113L273 119" stroke="#66392B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
                 <rect x="290" y="54" width="76" height="118" rx="10" fill="#FFFFFF" stroke="#D8C5BD"/>
                 <circle cx="344" cy="148" r="8" fill="#66392B"/>
               </svg>
@@ -737,7 +739,7 @@ dialog.video-modal[open] { animation: vin 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); 
           <div class="work-copy">
             <p>Turn complex tech or regulatory requirements into a high-conviction investor story with a clear arc across opportunity, product, and differentiation.</p>
             <p><strong>Includes:</strong> 10–12 slide narrative deck + one live revision round.</p>
-            <a class="text-link" data-book href="https://cal.com/mullen-intro/20min" target="_blank" rel="noopener noreferrer">Book a 20-minute chat ↗</a>
+            <a class="text-link" data-book href="https://cal.com/mullen-intro/20min" target="_blank" rel="noopener noreferrer">Book a 20-minute chat <svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 10.5L10.5 3.5M4.8 3.5H10.5V9.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </article>
 
@@ -751,12 +753,12 @@ dialog.video-modal[open] { animation: vin 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); 
                 <circle cx="66" cy="86" r="13" fill="#F6EFEA" stroke="#66392B"/>
                 <rect x="46" y="116" width="40" height="4" rx="2" fill="#B59F97"/>
                 <rect x="50" y="128" width="32" height="4" rx="2" fill="#E3D4CE"/>
-                <path d="M110 113H124M119 107L125 113L119 119" stroke="#66392B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M110 113H124M119 107L125 113L119 119" stroke="#66392B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
                 <rect x="134" y="44" width="68" height="138" rx="12" fill="#FFFFFF" stroke="#D8C5BD"/>
                 <circle cx="168" cy="86" r="13" fill="#F6EFEA" stroke="#66392B"/>
                 <rect x="148" y="116" width="40" height="4" rx="2" fill="#B59F97"/>
                 <rect x="152" y="128" width="32" height="4" rx="2" fill="#E3D4CE"/>
-                <path d="M212 113H226M221 107L227 113L221 119" stroke="#66392B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M212 113H226M221 107L227 113L221 119" stroke="#66392B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
                 <rect x="236" y="44" width="132" height="138" rx="12" fill="#FFFFFF" stroke="#66392B" stroke-width="1.4"/>
                 <circle cx="302" cy="86" r="16" fill="#F6EFEA" stroke="#66392B" stroke-width="1.5"/>
                 <path d="M295 86L300 91L310 80" stroke="#66392B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -768,7 +770,7 @@ dialog.video-modal[open] { animation: vin 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); 
           <div class="work-copy">
             <p>High-fidelity prototype for your highest-friction flow—onboarding, verification, or setup—so users convert and investors or buyers see value live.</p>
             <p><strong>Includes:</strong> Core user flow, clickable prototype, and demo framing notes.</p>
-            <a class="text-link" data-book href="https://cal.com/mullen-intro/20min" target="_blank" rel="noopener noreferrer">Book a 20-minute chat ↗</a>
+            <a class="text-link" data-book href="https://cal.com/mullen-intro/20min" target="_blank" rel="noopener noreferrer">Book a 20-minute chat <svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 10.5L10.5 3.5M4.8 3.5H10.5V9.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </article>
 
@@ -784,11 +786,11 @@ dialog.video-modal[open] { animation: vin 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); 
                 <rect x="32" y="122" width="84" height="50" rx="8" fill="#FFFFFF" stroke="#D8C5BD"/>
                 <rect x="46" y="140" width="56" height="4" rx="2" fill="#B59F97"/>
                 <rect x="46" y="152" width="38" height="4" rx="2" fill="#E3D4CE"/>
-                <path d="M126 79H140M135 74L141 79L135 84" stroke="#66392B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M126 147H140M135 142L141 147L135 152" stroke="#66392B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M126 79H140M135 74L141 79L135 84" stroke="#66392B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M126 147H140M135 142L141 147L135 152" stroke="#66392B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="M196 72A40 40 0 1 1 156 112" stroke="#66392B" stroke-width="4" stroke-linecap="round"/>
                 <polygon points="149,107 156,120 164,107" fill="#66392B"/>
-                <path d="M244 113H260M255 107L261 113L255 119" stroke="#66392B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M244 113H260M255 107L261 113L255 119" stroke="#66392B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
                 <rect x="272" y="54" width="96" height="118" rx="10" fill="#FFFFFF" stroke="#66392B" stroke-width="1.4"/>
                 <rect x="286" y="78" width="68" height="5" rx="2.5" fill="#66392B"/>
                 <rect x="286" y="94" width="52" height="4" rx="2" fill="#B59F97"/>
@@ -799,7 +801,7 @@ dialog.video-modal[open] { animation: vin 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); 
           <div class="work-copy">
             <p>For post-launch funnel drop-off, positioning, or multi-step workflow discovery, let’s scope a custom sprint and deliverables unique to your product.</p>
             <p><strong>Includes:</strong> Diagnostic audit, prioritized roadmap, and scoped next steps.</p>
-            <a class="text-link" data-book href="https://cal.com/mullen-intro/20min" target="_blank" rel="noopener noreferrer">Book a 20-minute chat ↗</a>
+            <a class="text-link" data-book href="https://cal.com/mullen-intro/20min" target="_blank" rel="noopener noreferrer">Book a 20-minute chat <svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 10.5L10.5 3.5M4.8 3.5H10.5V9.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </article>
       </div>
@@ -814,7 +816,7 @@ dialog.video-modal[open] { animation: vin 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); 
           <p class="eyebrow">Featured · Google</p>
           <h2>Firebase phone <span class="keep">number verification</span></h2>
           <p>Replaced clunky SMS codes with carrier-level authentication, scaling from 0 to 15 regions and 21 carriers.</p>
-          <a class="btn dark" href="https://www.youtube.com/shorts/ZkcA-i76uo0" target="_blank" rel="noopener noreferrer" data-demo>Watch the demo →</a>
+          <a class="btn dark" href="https://www.youtube.com/shorts/ZkcA-i76uo0" target="_blank" rel="noopener noreferrer" data-demo>Watch the demo <svg class="arrow" data-d="r" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7H11.5M7.5 3L11.5 7L7.5 11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <a class="demo" href="https://www.youtube.com/shorts/ZkcA-i76uo0" target="_blank" rel="noopener noreferrer" data-demo aria-label="Watch the Firebase phone number verification demo">
           <span class="row"><span>Google</span><span>Demo &amp; Pitch</span></span>
@@ -902,7 +904,7 @@ dialog.video-modal[open] { animation: vin 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); 
         <div>
           <h2>Let’s talk about what <span class="keep">you’re building</span></h2>
           <p>Bring the idea, messy draft, or question you keep coming back to. We’ll talk it through to see how I can help.</p>
-          <a class="btn" data-book href="https://cal.com/mullen-intro/20min" target="_blank" rel="noopener noreferrer">Book a 20-minute chat ↗</a>
+          <a class="btn" data-book href="https://cal.com/mullen-intro/20min" target="_blank" rel="noopener noreferrer">Book a 20-minute chat <svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 10.5L10.5 3.5M4.8 3.5H10.5V9.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <div class="cta-art">
           <svg class="vec" viewBox="0 0 390 140" role="img" aria-label="An idea, a messy draft, or a question all lead to a 20-minute chat">
@@ -937,8 +939,8 @@ dialog.video-modal[open] { animation: vin 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); 
           </div>
           <div class="footer-links">
             <div class="footer-label">Follow Mullen</div>
-            <a href="https://www.linkedin.com/in/serpeboyer/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="https://substack.com/@serpeboyer" target="_blank" rel="noopener noreferrer">Substack</a>
+            <a href="https://www.linkedin.com/in/serpeboyer/" target="_blank" rel="noopener noreferrer">LinkedIn<svg class="ext-icon" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 10.5L10.5 3.5M4.8 3.5H10.5V9.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a href="https://substack.com/@serpeboyer" target="_blank" rel="noopener noreferrer">Substack<svg class="ext-icon" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 10.5L10.5 3.5M4.8 3.5H10.5V9.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </div>
         <div class="footer-legal">© 2026 MULLEN™</div>
@@ -953,16 +955,13 @@ dialog.video-modal[open] { animation: vin 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); 
     <div class="vm-frame" id="vm-frame"></div>
     <div class="vm-bar">
       <p class="vm-title">Phone number verification</p>
-      <a class="btn" data-book href="https://cal.com/mullen-intro/20min" target="_blank" rel="noopener noreferrer">Book a 20-minute chat ↗</a>
+      <a class="btn" data-book href="https://cal.com/mullen-intro/20min" target="_blank" rel="noopener noreferrer">Book a 20-minute chat <svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 10.5L10.5 3.5M4.8 3.5H10.5V9.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </div>
 </dialog>
 
 <script>
 (() => {
-  document.querySelectorAll('.btn,.text-link').forEach(el => {
-    el.innerHTML = el.innerHTML.replace(/\s*([↗→↓])\s*$/, (m, a) => ' <span class="arrow" aria-hidden="true" data-d="' + (a === '→' ? 'r' : a === '↓' ? 'd' : 'u') + '">' + a + '</span>');
-  });
   const targets = document.querySelectorAll('.vec');
   if (!('IntersectionObserver' in window)) targets.forEach(t => t.classList.add('in'));
   else {
