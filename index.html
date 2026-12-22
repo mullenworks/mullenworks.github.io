@@ -262,4 +262,769 @@ em { font-style: italic; }
 }
 .callout .arr { position: absolute; left: 16px; top: 100%; width: 50px; height: auto; margin-top: 4px; color: var(--quince); overflow: visible; }
 .callout .arr path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.visual[data-state=before] .note-
+.visual[data-state=before] .note-before,
+.visual[data-state=after] .note-after {
+  opacity: 1;
+  visibility: visible;
+  transform: rotate(-4deg);
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s;
+}
+
+.toggle {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  background: var(--stone);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  flex: none;
+}
+.toggle:before {
+  content: '';
+  position: absolute;
+  top: 4px; bottom: 4px; left: 4px;
+  width: calc(50% - 4px);
+  background: var(--ink);
+  border-radius: 999px;
+  transition: transform 0.35s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+.visual[data-state=after] .toggle:before { transform: translateX(100%); }
+.toggle button {
+  position: relative; z-index: 1; background: none; border: 0; padding: 8px 18px;
+  border-radius: 999px; font-size: 13.5px; font-weight: 650; color: var(--secondary); transition: color 0.25s ease;
+}
+.toggle button[aria-pressed=true] { color: #fff; }
+
+.shot {
+  position: relative;
+  margin-top: 36px;
+  background: var(--quince-tint);
+  border: 1px solid var(--quince-border);
+  border-radius: 24px;
+  padding: 16px;
+}
+.shot-frame { position: relative; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; background: transparent; border: 0; }
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+}
+.visual[data-state=before] .slide-before,
+.visual[data-state=after] .slide-after {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s ease, visibility 0s;
+}
+.slide .ph {
+  position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center;
+  font-size: 13px; color: var(--muted);
+  background: repeating-linear-gradient(45deg, #faf8f4, #faf8f4 12px, #f2eee6 12px, #f2eee6 24px);
+}
+.slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; padding: 0; }
+
+/* Arch Divider Band: native pattern tiling at any width with zero cropping */
+.arch-divider {
+  width: 100%;
+  height: 132px;
+  background: transparent;
+  overflow: hidden;
+}
+.arch-divider svg { display: block; width: 100%; height: 132px; }
+
+/* Ways to work together */
+.section-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+.section-head h2 { font-size: clamp(32px, 3.8vw, 48px); }
+.section-head p { font-size: 16px; line-height: 1.65; color: var(--secondary); max-width: 58ch; }
+
+.work-list { margin-top: 8px; }
+.work-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: start;
+  gap: 48px;
+  padding: 44px 0;
+  border-top: 1px solid var(--line);
+}
+.work-row:first-child { border-top: 0; padding-top: 12px; }
+.work-row h3 { font-size: 27px; margin-bottom: 8px; }
+.price-line { font-size: 14px; line-height: 1.5; color: var(--secondary); margin-bottom: 22px; }
+.work-copy { padding-top: 2px; }
+.work-copy p { font-size: 16px; line-height: 1.7; color: var(--body); max-width: 56ch; }
+.work-copy p + p { margin-top: 14px; color: var(--secondary); }
+.work-copy p strong { color: var(--ink); }
+.work-copy .text-link { margin-top: 24px; }
+
+.art-plate {
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 16/9;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--quince-border);
+  background: var(--quince-tint);
+}
+.art-plate svg { display: block; width: 100%; height: 100%; }
+
+/* Selected work */
+.case {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+  border-radius: 28px;
+  padding: 48px;
+  border: 1px solid var(--quince-border);
+  background: var(--quince-tint);
+}
+.case h2 { margin: 8px 0 16px; font-size: clamp(30px, 3.5vw, 44px); }
+.case h2 .keep { display: inline-block; }
+.case p { font-size: 16px; line-height: 1.7; color: var(--body); max-width: 48ch; }
+.case .btn { margin-top: 24px; }
+
+.demo {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 30px;
+  background: var(--ink); color: var(--white); border-radius: 20px; text-decoration: none;
+  min-height: 260px; padding: 26px 30px; transition: transform 0.25s ease, background-color 0.25s ease;
+}
+.demo:hover { transform: translateY(-2px); background: #23201e; }
+.row { display: flex; justify-content: space-between; gap: 12px; font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #b5b0a8; }
+.demo .kicker { display: block; font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #e7cfc6; font-weight: 700; margin-bottom: 8px; }
+.demo .name { font: 400 clamp(28px, 3vw, 36px)/1.12 var(--serif); color: var(--white); }
+.play {
+  position: relative; align-self: flex-end; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--quince); display: grid; place-items: center; transition: transform 0.25s ease;
+}
+.demo:hover .play { transform: scale(1.08); }
+.play:before { content: ''; margin-left: 3px; border-left: 12px solid #fff; border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+
+.more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 40px; align-items: start; }
+.thumb {
+  display: flex; flex-direction: column; aspect-ratio: 1.4/1; padding: 26px 28px 28px;
+  background: var(--white); border: 1px solid var(--line); border-radius: 26px;
+}
+.thumb .row { color: var(--muted); font-size: 12px; letter-spacing: 0.12em; font-weight: 600; }
+.media { position: relative; flex: 1; min-height: 0; margin-top: 16px; border-radius: 14px; overflow: hidden; }
+.media img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block;
+  padding: 10px; background: var(--stone); border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(18, 20, 23, 0.05);
+}
+.media .ph {
+  position: absolute; inset: 0; display: grid; place-items: center; padding: 12px; text-align: center;
+  font-size: 13px; color: var(--secondary); border: 1.5px dashed var(--line); border-radius: 14px; background: var(--stone);
+}
+.more figure .meta-wrap { margin-top: 20px; }
+.more h3 { font-size: clamp(24px, 2.6vw, 30px); margin: 0 0 8px; }
+.more figure p { font-size: 15.5px; line-height: 1.65; color: var(--secondary); max-width: 46ch; }
+
+/* About */
+.about { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 52px; align-items: start; }
+.about h2 { margin-bottom: 24px; font-size: clamp(32px, 3.8vw, 46px); }
+.person { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.avatar {
+  flex: none; width: 88px; height: 88px; border-radius: 50%;
+  background: var(--white); border: 1px solid var(--line); overflow: hidden;
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.about p { font-size: 16px; line-height: 1.7; color: var(--body); max-width: 58ch; }
+.about p + p { margin-top: 16px; }
+.about .person-name { font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.about .person-role { margin-top: 4px; font-size: 14px; line-height: 1.5; color: var(--secondary); }
+.person-role .sep { color: #ccc8c0; margin: 0 6px; }
+
+/* FAQ */
+.faq { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 52px; align-items: start; }
+.faq h2 { font-size: clamp(32px, 3.8vw, 46px); margin-bottom: 12px; }
+details.q { border-bottom: 1px solid var(--line); }
+details.q:first-child { border-top: 1px solid var(--line); }
+details.q summary {
+  list-style: none; display: flex; justify-content: space-between; align-items: center;
+  gap: 20px; padding: 20px 0; cursor: pointer; font-size: 16px; font-weight: 650; line-height: 1.4;
+}
+details.q summary::-webkit-details-marker { display: none; }
+details.q summary:after {
+  content: '+'; display: inline-block; color: var(--quince); font-size: 20px; font-weight: 400;
+  transition: transform 0.25s ease;
+}
+details.q[open] summary:after { transform: rotate(45deg); }
+details.q p { font-size: 16px; line-height: 1.7; color: var(--secondary); padding: 0 40px 22px 0; max-width: 60ch; }
+details.q[open] p { animation: qin 0.3s ease; }
+@keyframes qin { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* Closing + Footer */
+.site-end {
+  background: var(--quince-tint);
+  border-top: 1px solid var(--line);
+}
+.closing {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 52px;
+  align-items: center;
+  padding: 80px 0 84px;
+}
+.closing h2 { font-size: clamp(36px, 4.2vw, 52px); line-height: 1.1; margin-bottom: 18px; }
+.closing h2 .keep { display: inline-block; }
+.closing p { font-size: 18px; line-height: 1.65; color: var(--body); max-width: 44ch; }
+.closing .btn { margin-top: 28px; }
+.cta-art { width: 100%; max-width: 410px; justify-self: end; padding: 12px 0; }
+
+.site-footer {
+  background: var(--white);
+  padding: 52px 0 44px;
+  border-top: 1px solid var(--line);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 52px;
+  align-items: start;
+}
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.footer-brand .brand-logo {
+  width: 46px;
+  height: 46px;
+}
+.footer-wordmark {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.footer-sub {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.footer-label {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.footer-links a {
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  width: fit-content;
+  color: var(--ink);
+}
+.footer-links a:hover { color: var(--quince); }
+.footer-legal {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+/* Vectors */
+.vec { display: block; width: 100%; height: auto; overflow: visible; }
+.vec .vl { fill: #cbb5ad; }
+.vec .vd { fill: var(--quince); }
+.vec .vt { fill: var(--ink); font: 700 12.5px var(--mono); letter-spacing: 0.04em; }
+.vec .ring { fill: none; stroke: var(--quince); stroke-width: 1.25; opacity: 0; transform-box: fill-box; transform-origin: center; }
+html.js .vec .dx, html.js .vec .dxc { transform-box: fill-box; transform: scaleX(0); }
+html.js .vec .dx { transform-origin: left center; }
+html.js .vec .dxc { transform-origin: center; }
+html.js .vec .dy, html.js .vec .dyc { transform-box: fill-box; transform: scaleY(0); }
+html.js .vec .dy { transform-origin: center top; }
+html.js .vec .dyc { transform-origin: center; }
+html.js .vec .pop { transform-box: fill-box; transform-origin: center; transform: scale(0); }
+html.js .vec .vt { opacity: 0; }
+html.js .vec.in .dx, html.js .vec.in .dxc { animation: sx 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) forwards; }
+html.js .vec.in .dy, html.js .vec.in .dyc { animation: sy 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) forwards; }
+html.js .vec.in .pop { animation: pop 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) var(--d, 0s) forwards; }
+html.js .vec.in .vt { animation: fadein 0.6s ease var(--d, 0s) forwards; }
+html.js .vec.in .ring { animation: vring 3.6s ease-out var(--d, 0s) infinite; }
+@keyframes sx { to { transform: scaleX(1); } }
+@keyframes sy { to { transform: scaleY(1); } }
+@keyframes fadein { to { opacity: 1; } }
+@keyframes pop { 0% { transform: scale(0); } 70% { transform: scale(1.3); } 100% { transform: scale(1); } }
+@keyframes vring { 0% { opacity: 0.65; transform: scale(1); } 60%, 100% { opacity: 0; transform: scale(3.2); } }
+html.js .rise { opacity: 0; animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 0.1s + 0.05s) forwards; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* Demo modal */
+dialog.video-modal {
+  border: 0; padding: 0; background: transparent;
+  width: min(calc(100vw - 32px), calc((100vh - 290px) * 9 / 16 + 28px));
+  max-width: none; overflow: visible; color: #fff;
+}
+dialog.video-modal::backdrop { background: rgba(18, 20, 23, 0.78); backdrop-filter: blur(6px); }
+dialog.video-modal[open] { animation: vin 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes vin { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: none; } }
+.vm-shell { background: var(--ink); border-radius: 20px; padding: 14px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); }
+.vm-frame { position: relative; aspect-ratio: 9 / 16; width: 100%; border-radius: 12px; overflow: hidden; background: #000; }
+.vm-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vm-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 14px 8px 4px; }
+.vm-title { font: 400 22px/1.2 var(--serif); margin: 0; }
+.vm-close {
+  display: flex; margin: 0 0 10px auto; align-items: center; gap: 8px; background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35); color: #fff; border-radius: 999px; padding: 8px 16px;
+  font: 700 14px var(--sans);
+}
+
+@media(max-width:860px) {
+  .hero, .case, .about, .faq, .work-row, .closing, .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .hero { padding: 48px 0 56px; }
+  .visual { margin: 0; max-width: 600px; }
+  .case { padding: 36px 28px; border-radius: 24px; }
+  .cta-art { justify-self: start; }
+  .more { gap: 28px; }
+}
+@media(max-width:700px) {
+  .container { width: calc(100% - 36px); }
+  .site-header { padding-top: 8px; }
+  .site-header .container { min-height: 64px; gap: 12px; }
+  .site-nav { gap: 14px; }
+  h1 { font-size: clamp(43px, 10.5vw, 60px); }
+}
+@media(max-width:680px) {
+  .site-nav a:not(.nav-cta) { display: none; }
+}
+@media(max-width:660px) {
+  .band { padding: 52px 0; }
+  #work.band-stone { padding-top: 40px; }
+  details.q p { padding-right: 0; }
+  .closing { padding: 56px 0 64px; }
+  .more { grid-template-columns: 1fr; }
+  .more .thumb { aspect-ratio: auto; padding: 32px 28px 34px; border-radius: 24px; }
+  .media { flex: none; aspect-ratio: 1.35/1; }
+}
+@media(max-width:640px) {
+  .hero { gap: 64px; }
+  .vis-top { flex-direction: column; align-items: stretch; gap: 14px; min-height: 0; }
+  .toggle { order: 1; align-self: center; }
+  .callout { order: 2; position: relative; left: auto; bottom: auto; align-self: flex-start; margin-left: 4px; }
+  .callout .arr { display: block; position: static; grid-area: 2/1; margin: 4px 0 0 28px; width: 42px; transform: rotate(-18deg); }
+  .shot { margin-top: 10px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
+  html.js .vec *, html.js .rise { transform: none !important; opacity: 1 !important; animation: none !important; }
+  html.js .vec .ring { display: none; }
+  *, *:before, *:after { animation: none !important; transition: none !important; }
+  .callout .note { transform: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="visually-hidden focusable-skip" href="#work">Skip to ways to work together</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="#" aria-label="Mullen home">
+      <svg class="brand-logo" width="114" height="114" viewBox="0 0 114 114" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M19.8906 93.7693V39.7808C19.8906 29.5871 28.1666 21.311 38.3604 21.311C48.5541 21.311 56.8301 29.5871 56.8301 39.7808V93.7693M56.8301 39.7808C56.8301 29.5871 65.1061 21.311 75.2999 21.311C85.4936 21.311 93.7696 29.5871 93.7696 39.7808V93.7693" stroke-width="5.683" stroke-linecap="square" stroke="#66392B"/>
+        <path d="M29.8359 93.7696V42.6226C29.8359 37.9178 33.6556 34.0981 38.3604 34.0981C43.0652 34.0981 46.8849 37.9178 46.8849 42.6226V93.7696M66.7754 42.6226C66.7754 37.9178 70.5951 34.0981 75.2999 34.0981C80.0047 34.0981 83.8244 37.9178 83.8244 42.6226V93.7696" stroke-width="5.683" stroke-linecap="square" stroke="#66392B"/>
+      </svg>
+      <span class="brand-wordmark">MULLEN</span>
+    </a>
+    <nav aria-label="Primary" class="site-nav">
+      <a href="#work">Ways to work</a>
+      <a href="#about">About</a>
+      <a href="https://substack.com/@serpeboyer" target="_blank" rel="noopener noreferrer">Journal<svg class="ext-icon" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 10.5L10.5 3.5M4.8 3.5H10.5V9.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="nav-cta" href="https://cal.com/mullen-intro/20min" target="_blank" rel="noopener noreferrer">Let’s chat<svg class="ext-icon" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 10.5L10.5 3.5M4.8 3.5H10.5V9.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="band band-white">
+    <div class="container">
+      <p aria-live="polite" class="link-status" hidden id="link-status" role="status"></p>
+      <div class="hero">
+        <div>
+          <p class="kicker rise" style="--i:0">Product &amp; Narrative Strategy for</p>
+          <h1 class="rise" style="--i:1"><span class="l">High-trust,</span> <span class="l">complex startups</span></h1>
+          <p class="lead rise" style="--i:2">Turn high-friction onboarding, verification, and regulated workflows into a seamless product and a high-conviction story for investors and enterprise buyers.</p>
+          <a class="btn rise" style="--i:3" data-book href="https://cal.com/mullen-intro/20min" target="_blank" rel="noopener noreferrer">Book a 20-minute chat <svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 10.5L10.5 3.5M4.8 3.5H10.5V9.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <p class="exp rise" style="--i:4"><span class="lab">Experience from</span><span class="names"><b>Google</b><b>JPMorgan Chase</b></span></p>
+        </div>
+
+        <div class="visual rise" style="--i:4" id="ba" data-state="after">
+          <div class="vis-top">
+            <div class="callout" aria-live="polite">
+              <span class="note note-before">Fragmented early mocks ·<br>Heavy tech framing</span>
+              <span class="note note-after">0 → 1 product<br>&amp; clear pitch</span>
+              <svg class="arr" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><path d="M3 2C0 18 10 30 46 29"/><path d="M38 22l9 7-8 8"/></svg>
+            </div>
+            <div class="toggle" role="group" aria-label="Compare before and after">
+              <button type="button" data-set="before" aria-pressed="false">Before</button>
+              <button type="button" data-set="after" aria-pressed="true">After</button>
+            </div>
+          </div>
+          <figure class="shot">
+            <div class="shot-frame">
+              <!-- SWAP: replace the two image paths below with your Before / After images (16:9 recommended, 1920×1080) -->
+              <div class="slide slide-before"><div class="ph">Before image placeholder<br>img/hero-before.png · 1920×1080 (16:9)</div><img src="img/hero-before.png" alt="Before: fragmented early mocks with heavy technical framing" onerror="this.remove()" onload="this.previousElementSibling.remove()"/></div>
+              <div class="slide slide-after"><div class="ph">After image placeholder<br>img/hero-after.png · 1920×1080 (16:9)</div><img src="img/hero-after.png" alt="After: Firebase PNV verifies the SIM instead of sending a code" onerror="this.remove()" onload="this.previousElementSibling.remove()"/></div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Arch Divider: tiles natively at any screen width with no cropping -->
+  <div class="arch-divider" aria-hidden="true">
+    <svg width="100%" height="132" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="p02a-stroke-fade" x1="0" y1="12" x2="0" y2="132" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="white" stop-opacity="0.35"/>
+          <stop offset="45%" stop-color="white" stop-opacity="0.22"/>
+          <stop offset="80%" stop-color="white" stop-opacity="0.08"/>
+          <stop offset="100%" stop-color="white" stop-opacity="0"/>
+        </linearGradient>
+        <mask id="m02a-stroke-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="132">
+          <rect width="100%" height="132" fill="url(#p02a-stroke-fade)"/>
+        </mask>
+        <pattern id="p02a-fill" width="120" height="132" patternUnits="userSpaceOnUse">
+          <path d="M0 132V42A30 30 0 0 1 60 42V132M60 42A30 30 0 0 1 120 42V132H0Z" fill="#F7F5F0"/>
+        </pattern>
+        <pattern id="p02a-stroke" width="120" height="132" patternUnits="userSpaceOnUse">
+          <g stroke="#66392B" stroke-width="2" stroke-linecap="round">
+            <path d="M0 132V42A30 30 0 0 1 60 42V132M60 42A30 30 0 0 1 120 42V132"/>
+            <path d="M11 132V45A19 19 0 0 1 49 45V132M71 45A19 19 0 0 1 109 45V132"/>
+          </g>
+        </pattern>
+      </defs>
+      <rect width="100%" height="132" fill="url(#p02a-fill)"/>
+      <rect width="100%" height="132" fill="url(#p02a-stroke)" mask="url(#m02a-stroke-fade)"/>
+    </svg>
+  </div>
+
+  <section class="band band-stone section" id="work">
+    <div class="container">
+      <div class="section-head">
+        <h2>Ways to work together</h2>
+        <p>Start with one focused sprint. Once the smallest bottleneck is clear, we tackle what’s next.</p>
+      </div>
+      <div class="work-list">
+        <article class="work-row">
+          <div>
+            <h3>Pitch &amp; Narrative Strategy</h3>
+            <p class="price-line">1 week · Fixed scope, quoted after a quick chat</p>
+            <div class="art-plate" aria-hidden="true">
+              <svg viewBox="0 0 400 225" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="34" y="54" width="76" height="118" rx="10" fill="#FFFFFF" stroke="#D8C5BD"/>
+                <rect x="48" y="80" width="48" height="5" rx="2.5" fill="#B59F97"/>
+                <rect x="48" y="95" width="34" height="4" rx="2" fill="#E3D4CE"/>
+                <rect x="48" y="108" width="42" height="4" rx="2" fill="#E3D4CE"/>
+                <path d="M122 113H138M133 107L139 113L133 119" stroke="#66392B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="150" y="46" width="100" height="134" rx="12" fill="#FFFFFF" stroke="#66392B" stroke-width="1.4"/>
+                <rect x="166" y="72" width="68" height="6" rx="3" fill="#66392B"/>
+                <rect x="166" y="89" width="52" height="4" rx="2" fill="#B59F97"/>
+                <rect x="166" y="102" width="60" height="4" rx="2" fill="#E3D4CE"/>
+                <rect x="166" y="120" width="36" height="22" rx="6" fill="#F6EFEA" stroke="#DFCEC6"/>
+                <path d="M262 113H278M273 107L279 113L273 119" stroke="#66392B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="290" y="54" width="76" height="118" rx="10" fill="#FFFFFF" stroke="#D8C5BD"/>
+                <circle cx="344" cy="148" r="8" fill="#66392B"/>
+              </svg>
+            </div>
+          </div>
+          <div class="work-copy">
+            <p>Turn complex tech or regulatory requirements into a high-conviction investor story with a clear arc across opportunity, product, and differentiation.</p>
+            <p><strong>Includes:</strong> 10–12 slide narrative deck + one live revision round.</p>
+            <a class="text-link" data-book href="https://cal.com/mullen-intro/20min" target="_blank" rel="noopener noreferrer">Book a 20-minute chat <svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 10.5L10.5 3.5M4.8 3.5H10.5V9.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </article>
+
+        <article class="work-row">
+          <div>
+            <h3>Prototype for Core Flow Sprint</h3>
+            <p class="price-line">1-2 weeks · Fixed scope, quoted after a quick chat</p>
+            <div class="art-plate" aria-hidden="true">
+              <svg viewBox="0 0 400 225" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="32" y="44" width="68" height="138" rx="12" fill="#FFFFFF" stroke="#D8C5BD"/>
+                <circle cx="66" cy="86" r="13" fill="#F6EFEA" stroke="#66392B"/>
+                <rect x="46" y="116" width="40" height="4" rx="2" fill="#B59F97"/>
+                <rect x="50" y="128" width="32" height="4" rx="2" fill="#E3D4CE"/>
+                <path d="M110 113H124M119 107L125 113L119 119" stroke="#66392B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="134" y="44" width="68" height="138" rx="12" fill="#FFFFFF" stroke="#D8C5BD"/>
+                <circle cx="168" cy="86" r="13" fill="#F6EFEA" stroke="#66392B"/>
+                <rect x="148" y="116" width="40" height="4" rx="2" fill="#B59F97"/>
+                <rect x="152" y="128" width="32" height="4" rx="2" fill="#E3D4CE"/>
+                <path d="M212 113H226M221 107L227 113L221 119" stroke="#66392B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="236" y="44" width="132" height="138" rx="12" fill="#FFFFFF" stroke="#66392B" stroke-width="1.4"/>
+                <circle cx="302" cy="86" r="16" fill="#F6EFEA" stroke="#66392B" stroke-width="1.5"/>
+                <path d="M295 86L300 91L310 80" stroke="#66392B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="256" y="116" width="92" height="5" rx="2.5" fill="#66392B"/>
+                <rect x="270" y="130" width="64" height="4" rx="2" fill="#B59F97"/>
+              </svg>
+            </div>
+          </div>
+          <div class="work-copy">
+            <p>High-fidelity prototype for your highest-friction flow—onboarding, verification, or setup—so users convert and investors or buyers see value live.</p>
+            <p><strong>Includes:</strong> Core user flow, clickable prototype, and demo framing notes.</p>
+            <a class="text-link" data-book href="https://cal.com/mullen-intro/20min" target="_blank" rel="noopener noreferrer">Book a 20-minute chat <svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 10.5L10.5 3.5M4.8 3.5H10.5V9.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </article>
+
+        <article class="work-row">
+          <div>
+            <h3>Broader product challenges</h3>
+            <p class="price-line">Custom scope · Advisory or sprint</p>
+            <div class="art-plate" aria-hidden="true">
+              <svg viewBox="0 0 400 225" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="32" y="54" width="84" height="50" rx="8" fill="#FFFFFF" stroke="#D8C5BD"/>
+                <rect x="46" y="72" width="56" height="4" rx="2" fill="#B59F97"/>
+                <rect x="46" y="84" width="38" height="4" rx="2" fill="#E3D4CE"/>
+                <rect x="32" y="122" width="84" height="50" rx="8" fill="#FFFFFF" stroke="#D8C5BD"/>
+                <rect x="46" y="140" width="56" height="4" rx="2" fill="#B59F97"/>
+                <rect x="46" y="152" width="38" height="4" rx="2" fill="#E3D4CE"/>
+                <path d="M126 79H140M135 74L141 79L135 84" stroke="#66392B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M126 147H140M135 142L141 147L135 152" stroke="#66392B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M196 72A40 40 0 1 1 156 112" stroke="#66392B" stroke-width="4" stroke-linecap="round"/>
+                <polygon points="149,107 156,120 164,107" fill="#66392B"/>
+                <path d="M244 113H260M255 107L261 113L255 119" stroke="#66392B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="272" y="54" width="96" height="118" rx="10" fill="#FFFFFF" stroke="#66392B" stroke-width="1.4"/>
+                <rect x="286" y="78" width="68" height="5" rx="2.5" fill="#66392B"/>
+                <rect x="286" y="94" width="52" height="4" rx="2" fill="#B59F97"/>
+                <rect x="286" y="108" width="60" height="4" rx="2" fill="#E3D4CE"/>
+              </svg>
+            </div>
+          </div>
+          <div class="work-copy">
+            <p>For post-launch funnel drop-off, positioning, or multi-step workflow discovery, let’s scope a custom sprint and deliverables unique to your product.</p>
+            <p><strong>Includes:</strong> Diagnostic audit, prioritized roadmap, and scoped next steps.</p>
+            <a class="text-link" data-book href="https://cal.com/mullen-intro/20min" target="_blank" rel="noopener noreferrer">Book a 20-minute chat <svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 10.5L10.5 3.5M4.8 3.5H10.5V9.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-white section" id="selected-work">
+    <div class="container">
+      <div class="section-head"><h2>Selected work</h2></div>
+      <div class="case">
+        <div>
+          <p class="eyebrow">Featured · Google</p>
+          <h2>Firebase phone <span class="keep">number verification</span></h2>
+          <p>Replaced clunky SMS codes with carrier-level authentication, scaling from 0 to 15 regions and 21 carriers.</p>
+          <a class="btn dark" href="https://www.youtube.com/shorts/ZkcA-i76uo0" target="_blank" rel="noopener noreferrer" data-demo>Watch the demo <svg class="arrow" data-d="r" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7H11.5M7.5 3L11.5 7L7.5 11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <a class="demo" href="https://www.youtube.com/shorts/ZkcA-i76uo0" target="_blank" rel="noopener noreferrer" data-demo aria-label="Watch the Firebase phone number verification demo">
+          <span class="row"><span>Google</span><span>Demo &amp; Pitch</span></span>
+          <span><span class="kicker">Firebase authentication</span><span class="name">Phone number verification</span></span>
+          <span class="play" aria-hidden="true"></span>
+        </a>
+      </div>
+
+      <div class="more">
+        <figure>
+          <div class="thumb">
+            <span class="row"><span>BigEye</span><span>Lineage</span></span>
+            <div class="media">
+              <div class="ph">Image placeholder<br>img/work-bigeye.png</div>
+              <img src="img/work-bigeye.png" alt="BigEye enterprise data lineage workflow mock" onerror="this.remove()" onload="this.previousElementSibling.remove()"/>
+            </div>
+          </div>
+          <div class="meta-wrap">
+            <h3>Enterprise data lineage workflow</h3>
+            <p>Turned dense cross-system lineage into a clear flow for enterprise investigation in a 4-week sprint.</p>
+          </div>
+        </figure>
+        <figure>
+          <div class="thumb">
+            <span class="row"><span>Google</span><span>Identity</span></span>
+            <div class="media">
+              <div class="ph">Image placeholder<br>img/work-identity.png</div>
+              <img src="img/work-identity.png" alt="High-trust verification and quote flow mocks" onerror="this.remove()" onload="this.previousElementSibling.remove()"/>
+            </div>
+          </div>
+          <div class="meta-wrap">
+            <h3>High-trust verification flows</h3>
+            <p>Simplified high-friction identity checks and regulated flows, lifting verification completion from 40% to 70%.</p>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-stone section" id="about">
+    <div class="container">
+      <div class="about">
+        <div>
+          <h2>About me</h2>
+          <div class="person">
+            <div class="avatar"><img src="https://mullenworks.github.io/img/profile.png" alt="Portrait of Serpe Boyer"/></div>
+            <div>
+              <p class="person-name">Serpe Boyer</p>
+              <p class="person-role">Principal Product Designer<span class="sep" aria-hidden="true">|</span><span class="visually-hidden">, </span>New York, NY</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p>I’ve spent 10+ years designing high-stakes products at Google, Kin, and JPMorgan Chase, helping teams turn complex verification, compliance, and technical workflows into experiences people actually finish.</p>
+          <p>When founders come to me, I work out where the confusion sits. If people understand the product but the pitch still falls flat, I look at the story. If the value is hard to explain or the demo feels scattered, I look at the product itself. From there, we focus on what moves the&nbsp;needle.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-white section" id="faq">
+    <div class="container">
+      <div class="faq">
+        <div>
+          <h2>FAQs</h2>
+        </div>
+        <div>
+          <details class="q" name="faq"><summary>Who do you typically work with?</summary><p>Early-stage founders and small teams building complex, high-trust, or regulated products—especially in fintech, identity, health, or AI—whose story or demo isn’t landing yet with investors, customers, or their own team.</p></details>
+          <details class="q" name="faq"><summary>How do we decide between a pitch strategy and a prototype?</summary><p>If the story is unclear, start with Pitch &amp; Narrative Strategy. If the story is clear but the product is hard to show, start with the Prototype for Core Flow Sprint. Often the story comes first, because it decides what is worth prototyping.</p></details>
+          <details class="q" name="faq"><summary>What happens during the 20-minute chat?</summary><p>We look at what you’re building, where the story or demo feels fuzzy, and whether a sprint makes sense. A messy draft is fine; you don’t need to prepare a deck. If there’s a fit, I follow up with a recommended scope and price.</p></details>
+          <details class="q" name="faq"><summary>How much time will I need to put in?</summary><p>Beyond the chat, expect to share existing drafts or product access up front and react to work at agreed check-ins. Exact time depends on the scope we settle on together.</p></details>
+          <details class="q" name="faq"><summary>What if we need revisions or our direction shifts mid-sprint?</summary><p>Each sprint includes a structured polish pass to refine the story or flow together. If new scope, extra flows, or a major pivot comes up mid-sprint, we’ll agree on any timeline or fee change in writing before moving ahead.</p></details>
+          <details class="q" name="faq"><summary>What will I receive at the end?</summary><p>A pitch sprint ends with a 10–12 slide narrative deck. A prototype sprint ends with an interactive prototype and demo framing notes. A broader engagement ends with a diagnostic, a prioritized roadmap, and a next-step plan.</p></details>
+          <details class="q" name="faq"><summary>How do billing and timelines work?</summary><p>Focused sprints typically take 1–2 weeks once we have your existing materials. Sprints are billed 50% upfront to reserve your spot on the calendar and 50% upon final handoff.</p></details>
+          <details class="q" name="faq"><summary>How do you handle confidential product ideas or pre-launch decks?</summary><p>Everything you share is treated as confidential, and I’m happy to sign a mutual NDA before kickoff. Once paid in full, you own all final deliverables created for your sprint.</p></details>
+          <details class="q" name="faq"><summary>What if MULLEN isn’t the right fit?</summary><p>I’ll tell you in the chat, and point you to a better option if I know one. There’s no obligation to continue after the call.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="site-end">
+    <div class="container">
+      <section class="closing" id="contact">
+        <div>
+          <h2>Let’s talk about what <span class="keep">you’re building</span></h2>
+          <p>Bring the idea, messy draft, or question you keep coming back to. We’ll talk it through to see how I can help.</p>
+          <a class="btn" data-book href="https://cal.com/mullen-intro/20min" target="_blank" rel="noopener noreferrer">Book a 20-minute chat <svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 10.5L10.5 3.5M4.8 3.5H10.5V9.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="cta-art">
+          <svg class="vec" viewBox="0 0 390 140" role="img" aria-label="An idea, a messy draft, or a question all lead to a 20-minute chat">
+            <rect class="vl dx" x="0" y="30" width="210" height="1.2" style="--d:0.1s"/>
+            <text class="vt" x="0" y="22" style="--d:0.3s">IDEA</text>
+            <rect class="vl dx" x="0" y="74" width="210" height="1.2" style="--d:0.3s"/>
+            <text class="vt" x="0" y="66" style="--d:0.5s">MESSY DRAFT</text>
+            <rect class="vl dx" x="0" y="118" width="210" height="1.2" style="--d:0.5s"/>
+            <text class="vt" x="0" y="110" style="--d:0.7s">THE QUESTION</text>
+            <rect class="vl dyc" x="209.4" y="30" width="1.2" height="88" style="--d:1s"/>
+            <rect class="vl dx" x="210" y="74" width="40" height="1.2" style="--d:1.35s"/>
+            <rect class="vd pop" x="250" y="69" width="10" height="10" rx="5" style="--d:1.7s"/>
+            <circle class="ring" cx="255" cy="74" r="5" style="--d:2.2s"/>
+            <text class="vt" x="272" y="79" style="--d:1.9s">20-MINUTE CHAT</text>
+          </svg>
+        </div>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <svg class="brand-logo" width="114" height="114" viewBox="0 0 114 114" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M19.8906 93.7693V39.7808C19.8906 29.5871 28.1666 21.311 38.3604 21.311C48.5541 21.311 56.8301 29.5871 56.8301 39.7808V93.7693M56.8301 39.7808C56.8301 29.5871 65.1061 21.311 75.2999 21.311C85.4936 21.311 93.7696 29.5871 93.7696 39.7808V93.7693" stroke-width="5.683" stroke-linecap="square" stroke="#66392B"/>
+              <path d="M29.8359 93.7696V42.6226C29.8359 37.9178 33.6556 34.0981 38.3604 34.0981C43.0652 34.0981 46.8849 37.9178 46.8849 42.6226V93.7696M66.7754 42.6226C66.7754 37.9178 70.5951 34.0981 75.2999 34.0981C80.0047 34.0981 83.8244 37.9178 83.8244 42.6226V93.7696" stroke-width="5.683" stroke-linecap="square" stroke="#66392B"/>
+            </svg>
+            <div>
+              <div class="footer-wordmark">MULLEN</div>
+              <div class="footer-sub">Product &amp; Narrative Strategy</div>
+            </div>
+          </div>
+          <div class="footer-links">
+            <div class="footer-label">Follow Mullen</div>
+            <a href="https://www.linkedin.com/in/serpeboyer/" target="_blank" rel="noopener noreferrer">LinkedIn<svg class="ext-icon" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 10.5L10.5 3.5M4.8 3.5H10.5V9.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a href="https://substack.com/@serpeboyer" target="_blank" rel="noopener noreferrer">Substack<svg class="ext-icon" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 10.5L10.5 3.5M4.8 3.5H10.5V9.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-legal">© 2026 MULLEN™</div>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<dialog class="video-modal" id="demo-modal" aria-label="Firebase phone number verification demo video">
+  <div class="vm-shell">
+    <button class="vm-close" type="button" data-close aria-label="Close video">Close <span aria-hidden="true">×</span></button>
+    <div class="vm-frame" id="vm-frame"></div>
+    <div class="vm-bar">
+      <p class="vm-title">Phone number verification</p>
+      <a class="btn" data-book href="https://cal.com/mullen-intro/20min" target="_blank" rel="noopener noreferrer">Book a 20-minute chat <svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 10.5L10.5 3.5M4.8 3.5H10.5V9.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const targets = document.querySelectorAll('.vec');
+  if (!('IntersectionObserver' in window)) targets.forEach(t => t.classList.add('in'));
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
+    targets.forEach(t => io.observe(t));
+  }
+  const qs = [...document.querySelectorAll('details.q')];
+  qs.forEach(d => d.addEventListener('toggle', () => {
+    if (d.open) qs.forEach(o => { if (o !== d) o.open = false; });
+  }));
+  const ba = document.getElementById('ba');
+  ba.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', () => {
+    ba.dataset.state = b.dataset.set;
+    ba.querySelectorAll('[data-set]').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  }));
+  const status = document.getElementById('link-status');
+  document.querySelectorAll('[data-book],[data-demo]').forEach(a => {
+    const href = a.getAttribute('href');
+    if (href && /^[A-Z_]+_URL$/.test(href)) {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        status.hidden = false;
+        status.textContent = 'Link not connected in this preview. Add it before publishing.';
+        status.scrollIntoView({ block: 'center' });
+      });
+    }
+  });
+  const dlg = document.getElementById('demo-modal'), frame = document.getElementById('vm-frame');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  let opener = null;
+  document.querySelectorAll('[data-demo]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); opener = a;
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube.com/embed/ZkcA-i76uo0?rel=0&autoplay=1&playsinline=1';
+    f.title = 'Firebase phone number verification demo';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+    f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.replaceChildren(f); dlg.showModal();
+  }));
+  dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => { frame.replaceChildren(); if (opener) opener.focus(); });
+})();
+</script>
+</body>
+</html>
