@@ -169,10 +169,10 @@ p { text-wrap: pretty; }
 
 .eyebrow {
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--forest-hover);
 }
 h1 { font: 400 clamp(36px, 5vw, 56px)/1.1 var(--serif); letter-spacing: -0.02em; }
@@ -243,9 +243,8 @@ em { font-style: italic; }
 
 .band { padding: 72px 0; }
 .band-white { background: var(--white); }
-.band-stone { background: var(--warm-paper); border-bottom: 1px solid var(--line); }
+.band-stone { background: var(--warm-paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .band-dark { background: var(--dark-band); color: #F7F5F0; }
-#work.band-stone { padding-top: 56px; }
 .section { scroll-margin-top: 88px; }
 
 /* Hero */
@@ -254,7 +253,7 @@ em { font-style: italic; }
   grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
   align-items: start;
   gap: 48px;
-  padding: 56px 0 48px;
+  padding: 56px 0 64px;
 }
 .hero .kicker {
   font-family: var(--mono);
@@ -370,15 +369,6 @@ em { font-style: italic; }
 }
 .slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; padding: 0; background: transparent; border: 0; }
 
-/* Arch Divider Band: warm paper fill connects into #work */
-.arch-divider {
-  width: 100%;
-  height: 112px;
-  background: transparent;
-  overflow: hidden;
-}
-.arch-divider svg { display: block; width: 100%; height: 112px; }
-
 /* Ways to work together */
 .section-head {
   display: flex;
@@ -428,32 +418,35 @@ em { font-style: italic; }
 .band-dark .section-head h2 { color: #F7F5F0; }
 .case {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: 44px;
   align-items: center;
   border-radius: 16px;
-  padding: 40px;
+  padding: 36px 40px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: var(--warm-paper);
   color: var(--ink);
 }
-.case h2 { margin: 8px 0 14px; }
+.case h2 { margin: 8px 0 12px; }
 .case h2 .keep { display: inline-block; }
 .case p { font-size: 15.5px; line-height: 1.7; color: var(--secondary); max-width: 48ch; }
 .case .eyebrow { color: var(--forest-hover); }
 .case .btn { margin-top: 22px; }
 
 .demo {
-  display: flex; flex-direction: column; justify-content: space-between; gap: 28px;
-  background: var(--ink); color: var(--white); border-radius: 14px; text-decoration: none;
-  min-height: 248px; padding: 24px 28px; transition: transform 0.2s ease, background-color 0.2s ease;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+  background: #272523; color: #F7F5F0; border-radius: 14px; text-decoration: none;
+  border: 1px solid rgba(28, 25, 23, 0.12);
+  min-height: 228px; padding: 24px 26px; transition: transform 0.2s ease, background-color 0.2s ease;
 }
-.demo:hover { transform: translateY(-2px); background: #262320; }
-.row { display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #DCD6CD; }
-.demo .kicker { display: block; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #E5DFD6; font-weight: 500; margin-bottom: 8px; }
-.demo .name { font: 400 clamp(26px, 3vw, 34px)/1.14 var(--serif); color: var(--white); }
+.demo:hover { transform: translateY(-2px); background: #1E1C1A; }
+.demo-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.demo-tag { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #DCD6CD; }
+.demo-meta { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: #B8B0A6; }
+.demo-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.demo-caption { font-size: 15px; line-height: 1.45; color: #F7F5F0; font-weight: 500; max-width: 26ch; }
 .play {
-  position: relative; align-self: flex-end; width: 42px; height: 42px; border-radius: 50%;
+  position: relative; flex: none; width: 42px; height: 42px; border-radius: 50%;
   background: var(--forest); display: grid; place-items: center; transition: transform 0.2s ease;
 }
 .demo:hover .play { transform: scale(1.06); }
@@ -461,12 +454,11 @@ em { font-style: italic; }
 
 .more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; margin-top: 36px; align-items: start; }
 .thumb {
-  display: flex; flex-direction: column; aspect-ratio: 1.4/1; padding: 24px 26px 26px;
+  display: flex; flex-direction: column; aspect-ratio: 16/10; padding: 20px;
   background: var(--warm-paper); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 16px;
   color: var(--ink);
 }
-.thumb .row { color: var(--secondary); font-size: 11.5px; letter-spacing: 0.08em; font-weight: 500; }
-.media { position: relative; flex: 1; min-height: 0; margin-top: 14px; border-radius: 10px; overflow: hidden; background: transparent; border: 0; }
+.media { position: relative; flex: 1; min-height: 0; border-radius: 10px; overflow: hidden; background: transparent; border: 0; }
 .media img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block;
   padding: 0; background: transparent; border: 0; box-shadow: none;
@@ -475,7 +467,8 @@ em { font-style: italic; }
   position: absolute; inset: 0; display: grid; place-items: center; padding: 12px; text-align: center;
   font-size: 13px; color: var(--secondary); border: 1px dashed #CFC9BE; border-radius: 10px;
 }
-.more figure .meta-wrap { margin-top: 18px; }
+.more figure .meta-wrap { margin-top: 16px; }
+.more .meta-tag { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #C8C2B8; margin-bottom: 6px; }
 .more h3 { margin: 0 0 6px; color: #F7F5F0; }
 .more figure p { font-size: 15px; line-height: 1.65; color: #DCD6CD; max-width: 46ch; }
 
@@ -645,12 +638,11 @@ dialog.video-modal[open] { animation: vin 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); 
 }
 @media(max-width:660px) {
   .band { padding: 56px 0; }
-  #work.band-stone { padding-top: 44px; }
   details.q p { padding-right: 0; }
   .closing { padding: 48px 0 56px; }
   .more { grid-template-columns: 1fr; }
-  .more .thumb { aspect-ratio: auto; padding: 24px 22px; border-radius: 16px; }
-  .media { flex: none; aspect-ratio: 1.35/1; }
+  .more .thumb { aspect-ratio: 16/10; padding: 16px; border-radius: 16px; }
+  .media { flex: 1; }
 }
 @media(max-width:640px) {
   .hero { gap: 56px; }
@@ -725,33 +717,6 @@ dialog.video-modal[open] { animation: vin 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); 
       </div>
     </div>
   </section>
-
-  <!-- Arch Divider: warm paper fill connects into #work -->
-  <div class="arch-divider" aria-hidden="true">
-    <svg width="100%" height="112" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="p02a-stroke-fade" x1="0" y1="8" x2="0" y2="112" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="white" stop-opacity="0.32"/>
-          <stop offset="50%" stop-color="white" stop-opacity="0.18"/>
-          <stop offset="100%" stop-color="white" stop-opacity="0"/>
-        </linearGradient>
-        <mask id="m02a-stroke-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="112">
-          <rect width="100%" height="112" fill="url(#p02a-stroke-fade)"/>
-        </mask>
-        <pattern id="p02a-fill" width="120" height="112" patternUnits="userSpaceOnUse">
-          <path d="M0 112V36A30 30 0 0 1 60 36V112M60 36A30 30 0 0 1 120 36V112H0Z" fill="#FAF8F5"/>
-        </pattern>
-        <pattern id="p02a-stroke" width="120" height="112" patternUnits="userSpaceOnUse">
-          <g stroke="#3D281F" stroke-width="1.75" stroke-linecap="round">
-            <path d="M0 112V36A30 30 0 0 1 60 36V112M60 36A30 30 0 0 1 120 36V112"/>
-            <path d="M12 112V39A18 18 0 0 1 48 39V112M72 39A18 18 0 0 1 108 39V112"/>
-          </g>
-        </pattern>
-      </defs>
-      <rect width="100%" height="112" fill="url(#p02a-fill)"/>
-      <rect width="100%" height="112" fill="url(#p02a-stroke)" mask="url(#m02a-stroke-fade)"/>
-    </svg>
-  </div>
 
   <section class="band band-stone section" id="work">
     <div class="container">
@@ -859,41 +824,46 @@ dialog.video-modal[open] { animation: vin 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); 
       <div class="section-head"><h2>Selected work</h2></div>
       <div class="case">
         <div>
-          <p class="eyebrow">Featured · Google</p>
+          <p class="eyebrow">Google</p>
           <h2>Firebase phone <span class="keep">number verification</span></h2>
           <p>Replaced clunky SMS codes with carrier-level authentication, scaling from 0 to 15 regions and 21 carriers.</p>
           <a class="btn dark" href="https://www.youtube.com/shorts/ZkcA-i76uo0" target="_blank" rel="noopener noreferrer" data-demo>Watch the demo <svg class="arrow" data-d="r" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7H11.5M7.5 3L11.5 7L7.5 11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <a class="demo" href="https://www.youtube.com/shorts/ZkcA-i76uo0" target="_blank" rel="noopener noreferrer" data-demo aria-label="Watch the Firebase phone number verification demo">
-          <span class="row"><span>Google</span><span>Demo &amp; Pitch</span></span>
-          <span><span class="kicker">Firebase authentication</span><span class="name">Phone number verification</span></span>
-          <span class="play" aria-hidden="true"></span>
+          <div class="demo-top">
+            <span class="demo-tag">Video walkthrough</span>
+            <span class="demo-meta">YouTube</span>
+          </div>
+          <div class="demo-bottom">
+            <span class="demo-caption">See how carrier verification cuts onboarding friction</span>
+            <span class="play" aria-hidden="true"></span>
+          </div>
         </a>
       </div>
 
       <div class="more">
         <figure>
           <div class="thumb">
-            <span class="row"><span>BigEye</span><span>Lineage</span></span>
             <div class="media">
               <div class="ph">Image placeholder<br>img/work-bigeye.png</div>
               <img src="img/work-bigeye.png" alt="BigEye enterprise data lineage workflow mock" onerror="this.remove()" onload="this.previousElementSibling.remove()"/>
             </div>
           </div>
           <div class="meta-wrap">
+            <p class="meta-tag">BigEye</p>
             <h3>Enterprise data lineage workflow</h3>
             <p>Turned dense cross-system lineage into a clear flow for enterprise investigation in a 4-week sprint.</p>
           </div>
         </figure>
         <figure>
           <div class="thumb">
-            <span class="row"><span>Google</span><span>Identity</span></span>
             <div class="media">
               <div class="ph">Image placeholder<br>img/work-identity.png</div>
               <img src="img/work-identity.png" alt="High-trust verification and quote flow mocks" onerror="this.remove()" onload="this.previousElementSibling.remove()"/>
             </div>
           </div>
           <div class="meta-wrap">
+            <p class="meta-tag">Google</p>
             <h3>High-trust verification flows</h3>
             <p>Simplified high-friction identity checks and regulated flows, lifting verification completion from 40% to 70%.</p>
           </div>
